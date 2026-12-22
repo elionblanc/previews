@@ -64,7 +64,9 @@
     var escena = crear('div', 'producto__escena');
     var gigante = crear('div', 'producto__gigante', x.nombre);
     gigante.setAttribute('aria-hidden', 'true');
-    gigante.style.setProperty('--ancho', Math.min(25, 185 / x.nombre.length).toFixed(1) + 'vw'); // tamaño para que el nombre entre a lo ancho
+    var entra = Math.min(25, 185 / x.nombre.length).toFixed(1);   // tamaño para que el nombre entre a lo ancho
+    gigante.style.setProperty('--ancho', entra + 'vw');
+    gigante.style.setProperty('--ancho-caja', entra + 'cqw');
     escena.appendChild(gigante);
 
     var visual = crear('div', 'producto__visual');
@@ -86,7 +88,7 @@
     flechas.appendChild(arriba); flechas.appendChild(abajo);
     visual.appendChild(flechas);
 
-    // Botón que esconde la ficha para ver la foto en grande (solo se muestra en celular)
+    // Botón que esconde la ficha para ver la foto en grande
     var verFoto = crear('button', 'ver-foto'); verFoto.type = 'button';
     verFoto.innerHTML = icono(ABAJO, 20, 24);
     verFoto.addEventListener('click', alternarFicha);
