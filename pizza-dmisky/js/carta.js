@@ -85,6 +85,12 @@
     abajo.addEventListener('click', function () { irA((i + 1) % productos.length); });
     flechas.appendChild(arriba); flechas.appendChild(abajo);
     visual.appendChild(flechas);
+
+    // Botón que esconde la ficha para ver la foto en grande (solo se muestra en celular)
+    var verFoto = crear('button', 'ver-foto'); verFoto.type = 'button';
+    verFoto.innerHTML = icono(ABAJO, 20, 24);
+    verFoto.addEventListener('click', alternarFicha);
+    visual.appendChild(verFoto);
     escena.appendChild(visual);
     sec.appendChild(escena);
 
@@ -140,6 +146,22 @@
     p.seccion = sec;
     cajaProductos.appendChild(sec);
   });
+
+  /* ---------- 4b. Ocultar o mostrar la ficha ---------- */
+  var pantalla = document.querySelector('.pantalla');
+  var fichaOculta = false;
+  function pintarBotonesFoto() {
+    Array.prototype.forEach.call(document.querySelectorAll('.ver-foto'), function (b) {
+      b.setAttribute('aria-pressed', fichaOculta ? 'true' : 'false');
+      b.setAttribute('aria-label', fichaOculta ? 'Mostrar detalles del producto' : 'Ocultar detalles para ver la foto en grande');
+    });
+  }
+  function alternarFicha() {
+    fichaOculta = !fichaOculta;
+    pantalla.classList.toggle('ficha-oculta', fichaOculta);
+    pintarBotonesFoto();
+  }
+  pintarBotonesFoto();
 
   /* ---------- 5. Categorías y moverse por la carta ---------- */
   var cajaChips = porId('categorias');

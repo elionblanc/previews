@@ -33,6 +33,7 @@ body.carta { background: var(--oscuro); color: var(--crema); overflow: hidden; }
 .producto__foto--redonda, .producto__dibujo { border-radius: 50%; }
 .producto__hueco { height: 100%; max-height: 260px; aspect-ratio: 1 / 1; border-radius: 50%; background: rgba(31,26,23,0.86); border: 2px dashed rgba(255,251,245,0.6); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; padding: 20px; }
 
+.ver-foto { display: none; }   /* solo en celular: ver más abajo */
 .flechas { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; }
 .flecha { width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(31,26,23,0.55); color: var(--crema); display: flex; align-items: center; justify-content: center; }
 
@@ -119,6 +120,14 @@ body.carta { background: var(--oscuro); color: var(--crema); overflow: hidden; }
   .producto__escena { padding: 0 0 6px; }
   .producto__gigante { font-size: min(8vh, var(--ancho, 20vw)); }
   .producto__visual { margin-top: 4px; }
+  .flechas { display: none; }   /* en celular se pasa de producto con el dedo */
+
+  /* Botón redondo que esconde la ficha: la foto crece. Al tocarlo otra vez, vuelve la ficha. */
+  .ver-foto { position: absolute; right: 12px; bottom: 2px; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid rgba(255,251,245,0.75); background: rgba(31,26,23,0.62); color: var(--crema); display: flex; align-items: center; justify-content: center; }
+  .ver-foto svg { transition: transform 0.2s ease; }
+  .ficha-oculta .ver-foto svg { transform: rotate(180deg); }
+  .ficha-oculta .ficha { display: none; }
+  .producto__foto, .producto__dibujo, .producto__hueco { height: min(100%, 92vw); max-height: 440px; max-width: none; }
   .ficha { gap: 5px; padding-bottom: 10px; }
   /* el nombre ya se lee grande arriba: aquí se oculta a la vista (los lectores de pantalla lo siguen leyendo) */
   .ficha__nombre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
