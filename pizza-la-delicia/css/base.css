@@ -1,0 +1,50 @@
+/* BASE: colores, letras y piezas que comparten el Inicio y la Carta. */
+
+:root {
+  --guinda: #5E1616;
+  --guinda-claro: #7A1F1F;
+  --rojo: #C62828;
+  --rojo-texto: #B3261E;
+  --amarillo: #FFC533;
+  --amarillo-suave: #FFE08A;
+  --crema: #FFFBF5;
+  --rosado: #F3DCD3;
+  --oscuro: #1F1A17;
+  --texto-suave: #5F544C;
+  --marron-boton: #3A0D0D;
+
+  --letra-titulo: 'Anton', 'Arial Narrow', sans-serif;      /* títulos y precios */
+  --letra-texto: 'Inter', system-ui, sans-serif;            /* textos y botones */
+  --letra-logo: 'Playfair Display', Georgia, serif;         /* nombre del negocio */
+  --letra-mano: 'Yellowtail', 'Brush Script MT', cursive;   /* acento manuscrito */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--letra-texto); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p { margin: 0; }
+img, video { display: block; max-width: 100%; }
+button { font-family: inherit; cursor: pointer; }
+
+.titulo { font-family: var(--letra-titulo); font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; }
+.logo { font-family: var(--letra-logo); font-style: italic; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Botones en forma de píldora */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 50px; padding: 0 24px; border-radius: 999px; border: 0;
+  font-weight: 700; font-size: 16px; text-decoration: none;
+}
+.boton--amarillo { background: var(--amarillo); color: var(--marron-boton); }
+.boton--amarillo:hover { background: #FFD25E; }
+.boton--oscuro { background: var(--oscuro); color: #fff; font-weight: 600; font-size: 15px; min-height: 46px; padding: 0 18px; }
+.boton--borde { background: transparent; border: 1.5px solid var(--rosado); color: var(--crema); font-weight: 600; }
+
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+[hidden] { display: none !important; }

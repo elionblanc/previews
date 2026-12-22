@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><!-- Vista previa: quitar esta línea al publicar la web final -->
+<title>Carta – Pizza La Delicia (vista previa)</title>
+<meta name="description" content="Vista previa de la carta de Pizza La Delicia: promos, pizzas, pastas, complementos, bebidas y tragos. Arma tu pedido y envíalo por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/carta.css">
+</head>
+<body class="carta">
+
+<div class="pantalla">
+
+  <!-- ============ CABECERA: logo, pedido y categorías ============ -->
+  <header class="cabecera">
+    <div class="cabecera__fila">
+      <a class="logo cabecera__logo" href="index.html">Pizza La Delicia</a>
+      <a class="cabecera__inicio" href="index.html">Inicio</a>
+      <button id="abrir-pedido" type="button" class="boton boton--amarillo cabecera__pedido">Pedido <span id="contador">0</span></button>
+    </div>
+    <nav id="categorias" class="chips" aria-label="Categorías"><!-- se llena desde js/datos.js --></nav>
+  </header>
+  <h1 class="solo-lectores">Carta de Pizza La Delicia</h1>
+
+  <!-- ============ PRODUCTOS: uno por pantalla, se baja con el dedo ============ -->
+  <main id="productos" class="productos"><!-- se llena desde js/datos.js --></main>
+
+  <!-- ============ LISTA "VER TODO" ============ -->
+  <div id="panel-lista" class="panel panel--claro" hidden>
+    <div class="panel__caja panel__caja--ancha">
+      <div class="panel__cabeza">
+        <h2 id="lista-titulo" class="titulo panel__titulo panel__titulo--rojo"></h2>
+        <button type="button" class="panel__cerrar panel__cerrar--oscuro" data-cerrar>Cerrar</button>
+      </div>
+      <div id="lista-items" class="lista"></div>
+    </div>
+  </div>
+
+  <!-- ============ TU PEDIDO ============ -->
+  <div id="panel-pedido" class="panel panel--oscuro" hidden>
+    <div class="panel__caja">
+      <div class="panel__cabeza">
+        <h2 class="titulo panel__titulo">Tu pedido</h2>
+        <button type="button" class="panel__cerrar" data-cerrar>Seguir viendo</button>
+      </div>
+      <p id="pedido-vacio" class="pedido__nota">Todavía no agregaste nada. Toca "Agregar al pedido" en la carta para empezar.</p>
+      <div id="pedido-lineas" class="pedido__lineas"></div>
+      <div class="campo">
+        <label for="nombre">Tu nombre (opcional)</label>
+        <input id="nombre" type="text" autocomplete="given-name">
+      </div>
+      <div id="pedido-tipos" class="tipos">
+        <button type="button" class="tipo" data-tipo="Delivery" aria-pressed="true">Delivery</button>
+        <button type="button" class="tipo" data-tipo="Recojo en el local" aria-pressed="false">Recojo en el local</button>
+      </div>
+      <div class="pedido__total">
+        <span>Total</span>
+        <span class="titulo pedido__monto">S/ <span id="pedido-total">0.00</span></span>
+      </div>
+      <p class="pedido__nota pedido__nota--chica">El costo de delivery y los sabores de cada promo se confirman por WhatsApp.</p>
+      <a id="enviar" class="boton boton--amarillo pedido__enviar" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/datos.js"></script>
+<script src="js/carta.js"></script>
+</body>
+</html>
