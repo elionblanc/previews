@@ -1,6 +1,6 @@
 # La Porketta Pizzería – demo de web carta
 
-**Es una vista previa.** Solo el nombre y las dos promos de pasta son del local; las pizzas, pastas, bebidas y sus precios son de ejemplo, y faltan el número de WhatsApp y la dirección (ver `js/datos.js`).
+**Es una vista previa.** Solo el nombre y las dos promos de pasta son del local; las pizzas, pastas, bebidas y sus precios son de ejemplo, y falta la dirección (ver `js/datos.js`).
 
 Web de dos páginas: **Inicio** (la cara del negocio) y **Carta** (un producto por pantalla, con pedido por WhatsApp).
 Es HTML, CSS y JavaScript simples: no hay nada que instalar ni compilar. Se abre con doble clic en `index.html`.
@@ -54,7 +54,7 @@ Copiar la carpeta, cambiar `js/datos.js`, las fotos y videos, los textos de `ind
 ## Pendiente antes de publicar la versión final
 
 - Texto real de la historia del negocio (en `index.html`, sección 04).
-- Poner el número de WhatsApp, la dirección y la carta real del local en `js/datos.js`.
+- Poner la dirección y la carta real del local en `js/datos.js`, y cambiar el WhatsApp de prueba (Elion Blanc) por el del local, 946-027-327, confirmando antes que recibe WhatsApp.
 - Quitar el aviso amarillo de vista previa de `index.html`.
 - Confirmar precios de vinos y cervezas (se leyeron de una foto borrosa).
 - Fotos reales de los productos (ahora son de bancos gratuitos: Pexels y Pixabay).

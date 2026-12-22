@@ -14,12 +14,11 @@
 */
 window.DMISKY = {
 
-  // DEMO: faltan el número completo de WhatsApp y la dirección del local.
-  // Mientras 'whatsapp' esté vacío, el pedido se abre en WhatsApp para que la persona elija a quién enviarlo.
+  // DEMO: falta la dirección del local.
   negocio: {
     nombre: 'La Porketta',
-    whatsapp: '',                       // código de país + número, sin espacios. Ejemplo: '51999888777'
-    telefono: '',
+    whatsapp: '51994192136',            // DEMO: número de Elion Blanc, para recibir los pedidos de prueba. El del local es 946-027-327 (va con 51 adelante)
+    telefono: '',                       // vacío para que no se muestre ningún número en el pie
     direccion: '',
     distrito: '',
     mapa: ''
