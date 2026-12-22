@@ -14,16 +14,17 @@ body.inicio { background: var(--crema); color: var(--oscuro); }
 .barra__pedir { flex: 0 0 auto; min-height: 48px; padding: 0 20px; font-size: 16px; }
 
 /* ---------- Portada ---------- */
-.portada { position: relative; min-height: 600px; display: flex; align-items: flex-end; overflow: hidden; background: #2A0B0B url(../img/portada-movil.webp) center / cover no-repeat; }
+.portada { position: relative; min-height: 600px; display: flex; align-items: stretch; overflow: hidden; background: #2A0B0B url(../img/portada-movil.webp) center / cover no-repeat; }
 .portada__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* En celular el texto va directo sobre el video: sin franja oscura y sin sombra. */
-.portada__texto { position: relative; width: 100%; padding: 150px 20px 36px; }
+/* En celular el texto va arriba, donde el video casi no se mueve, y la mano con la tajada queda libre abajo. */
+.portada__texto { position: relative; width: 100%; padding: 22px 20px 36px; display: flex; }
 .portada__texto .boton--borde { background: rgba(31,8,8,0.55); border-color: var(--crema); }
-.portada__columna { display: flex; flex-direction: column; gap: 16px; }
+.portada__columna { flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px; }
 .portada__mano { font-family: var(--letra-mano); font-size: clamp(42px, 4.6vw, 60px); line-height: 1; color: var(--guinda); transform: rotate(-3deg); transform-origin: left bottom; margin-bottom: -6px; }
-.portada__titular { font-size: 58px; line-height: 1.08; letter-spacing: 0.01em; color: var(--crema); }
+.portada__titular { font-size: min(46px, 11.6vw); line-height: 1.08; letter-spacing: 0.01em; color: var(--guinda); white-space: nowrap; }
 .portada__bajada { font-size: 17px; line-height: 1.45; font-weight: 700; color: #2A0B0B; max-width: 460px; }
-.portada__botones { display: flex; flex-wrap: wrap; gap: 10px; }
+.portada__botones { display: none; flex-wrap: wrap; gap: 10px; }   /* en celular no van: abajo ya está el botón fijo "Ver la carta y pedir" y así la mano queda libre */
 
 /* ---------- Secciones claras ---------- */
 .seccion { padding: 44px 20px; }
@@ -117,12 +118,14 @@ body.inicio { background: var(--crema); color: var(--oscuro); }
   .barra__menu { gap: 0 10px; }
   .barra__menu a { font-size: 19px; padding: 0 10px; }
   .barra__pedir { min-height: 52px; padding: 0 30px; font-size: 18px; }
-  .portada { background-image: url(../img/portada-grande.webp); }
+  .portada { background-image: url(../img/portada-grande.webp); align-items: flex-end; }
+  .portada__columna { gap: 16px; }
+  .portada__botones { display: flex; }
   .portada__texto { background: linear-gradient(180deg, rgba(42,11,11,0) 0%, rgba(42,11,11,0.92) 45%); padding-top: 120px; }
   .portada__texto .boton--borde { background: transparent; border-color: var(--rosado); }
   .portada__mano { color: var(--amarillo); }
   .portada__bajada { font-size: 16px; line-height: 1.5; font-weight: 400; color: var(--rosado); }
-  .portada__titular { font-size: clamp(58px, 7vw, 96px); }
+  .portada__titular { font-size: clamp(58px, 7vw, 96px); white-space: normal; color: var(--crema); }
   .categorias { grid-template-columns: repeat(3, 1fr); }
   .beneficios { grid-template-columns: repeat(4, 1fr); }
   .clasicas { grid-template-columns: repeat(3, 1fr); }
