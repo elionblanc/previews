@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><!-- Vista previa: quitar esta línea al publicar la web final -->
+<title>Pizza D'Misky – Pizzas, pastas y tragos en Ate</title>
+<meta name="description" content="Pizzas, pastas y tragos en Ate. Mira la carta, arma tu pedido y envíalo por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,800&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/inicio.css">
+</head>
+<body class="inicio">
+
+<!-- ============ MENÚ DE ARRIBA ============ -->
+<header class="barra">
+  <div class="barra__caja ancho">
+    <a class="logo barra__logo" href="#inicio">Pizza D'Misky</a>
+    <nav class="barra__menu" aria-label="Principal">
+      <a href="#inicio">Inicio</a>
+      <a href="carta.html">Carta</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="boton boton--amarillo barra__pedir" href="carta.html">Pedir</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ PORTADA (video) ============ -->
+<section id="inicio" class="portada">
+  <video id="portada-video" class="portada__video" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="portada__texto">
+    <div class="ancho portada__columna">
+      <p class="portada__mano">Recién hecha,</p>
+      <h1 class="titulo portada__titular">para compartir.</h1>
+      <p class="portada__bajada">Pizzas, pastas y tragos en Ate. Pide por WhatsApp y te la llevamos.</p>
+      <div class="portada__botones">
+        <a class="boton boton--amarillo" href="carta.html">Pedir ahora</a>
+        <a class="boton boton--borde" href="#promos">Ver promos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 · CATEGORÍAS Y BENEFICIOS ============ -->
+<section id="categorias" class="seccion">
+  <div class="ancho seccion__columna">
+    <div class="encabezado">
+      <p class="encabezado__numero">01 / LA CARTA</p>
+      <h2 class="titulo encabezado__titulo">¿Qué se te antoja hoy?</h2>
+    </div>
+    <div id="lista-categorias" class="categorias"><!-- se llena desde js/datos.js --></div>
+
+    <div class="beneficios">
+      <div class="beneficio">
+        <div class="beneficio__icono"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-1.6.7-2.6 1.5-3.5.3 1.2 1 1.8 1.6 2C11 8 10.8 5.5 12 3z"/><path d="M5 21h14"/></svg></div>
+        <p class="titulo beneficio__titulo">Hecha al momento</p>
+        <p class="beneficio__texto">Cada pizza se prepara cuando la pides.</p>
+      </div>
+      <div class="beneficio">
+        <div class="beneficio__icono"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l2-7h-4l-2 4H6"/><path d="M14 6h3l1 4"/></svg></div>
+        <p class="titulo beneficio__titulo">Delivery</p>
+        <p class="beneficio__texto">Te la llevamos a todo Ate.</p>
+      </div>
+      <div class="beneficio">
+        <div class="beneficio__icono"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.600 19L4 20z"/><path d="M9 9.5c.3 2.5 2 4.3 4.5 5"/></svg></div>
+        <p class="titulo beneficio__titulo">Pide por WhatsApp</p>
+        <p class="beneficio__texto">Armas tu pedido y lo envías en un toque.</p>
+      </div>
+      <div class="beneficio">
+        <div class="beneficio__icono"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12V3"/><path d="M12 12l7.8 4.5"/><path d="M12 12l-7.8 4.5"/></svg></div>
+        <p class="titulo beneficio__titulo">Tres tamaños</p>
+        <p class="beneficio__texto">Personal, mediana y familiar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OFERTA FLASH (primera promo de js/datos.js) ============ -->
+<section id="flash" class="flash">
+  <div class="flash__brillo" aria-hidden="true"></div>
+  <div class="ancho flash__caja">
+    <div class="flash__texto">
+      <p class="flash__etiqueta">OFERTA FLASH · PROMO 1</p>
+      <h2 id="flash-nombre" class="titulo flash__nombre"></h2>
+      <p id="flash-desc" class="flash__desc"></p>
+      <div class="flash__fila">
+        <p id="flash-precio" class="titulo flash__precio"></p>
+        <a class="boton boton--amarillo" href="carta.html#promos">Pedir esta promo</a>
+      </div>
+    </div>
+    <div class="flash__foto">
+      <img id="flash-img" alt="">
+      <div class="flash__sello"><span>SOLO</span><span id="flash-sello" class="titulo"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 · LAS CLÁSICAS ============ -->
+<section id="clasicas" class="seccion">
+  <div class="ancho seccion__columna">
+    <div class="encabezado encabezado--fila">
+      <div>
+        <p class="encabezado__numero">02 / PIZZAS</p>
+        <h2 class="titulo encabezado__titulo">Las clásicas de la casa</h2>
+      </div>
+      <a id="ver-todas" class="enlace" href="carta.html#pizzas">Ver todas las pizzas</a>
+    </div>
+    <div id="lista-clasicas" class="clasicas"><!-- se llena desde js/datos.js --></div>
+  </div>
+</section>
+
+<!-- ============ 03 · PROMOS ============ -->
+<section id="promos" class="promos">
+  <div class="ancho seccion__columna">
+    <div class="encabezado">
+      <p class="encabezado__numero encabezado__numero--claro">03 / OFERTAS</p>
+      <h2 class="titulo encabezado__titulo encabezado__titulo--blanco">Promos para compartir</h2>
+    </div>
+    <div id="lista-promos" class="promos__lista"><!-- se llena desde js/datos.js --></div>
+  </div>
+</section>
+
+<!-- ============ 04 · HISTORIA ============ -->
+<section id="historia" class="historia">
+  <div class="historia__sombra" aria-hidden="true"></div>
+  <div class="ancho historia__caja">
+    <div class="historia__texto">
+      <p class="encabezado__numero encabezado__numero--amarillo">04 / NUESTRO ORIGEN</p>
+      <h2 class="titulo encabezado__titulo encabezado__titulo--blanco">Hecha en casa, al momento.</h2>
+      <!-- PENDIENTE: texto real de la historia del negocio -->
+      <p class="historia__parrafo">[HISTORIA DEL NEGOCIO: quién fundó Pizza D'Misky, desde cuándo y qué la hace distinta. Dos o tres líneas.]</p>
+      <a class="enlace enlace--amarillo" href="#contacto">Te esperamos en Av. Eucaliptos 825</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ CONTACTO ============ -->
+<footer id="contacto" class="pie">
+  <div class="ancho pie__caja">
+    <div class="pie__datos">
+      <p class="logo pie__logo">Pizza D'Misky</p>
+      <p class="pie__texto"><span id="pie-direccion"></span><br>Pedidos y delivery: <span id="pie-telefono"></span></p>
+    </div>
+    <div class="pie__botones">
+      <a id="pie-whatsapp" class="boton boton--amarillo" href="#">Escribir por WhatsApp</a>
+      <a id="pie-mapa" class="boton boton--borde" href="#">Cómo llegar</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Botón fijo de abajo -->
+<div class="fijo">
+  <a class="boton boton--amarillo fijo__boton" href="carta.html">Ver la carta y pedir</a>
+</div>
+
+<script src="js/datos.js"></script>
+<script src="js/inicio.js"></script>
+</body>
+</html>

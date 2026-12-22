@@ -1,0 +1,133 @@
+/* INICIO: la cara del negocio. Primero celular; abajo los ajustes para tablet y laptop. */
+
+body.inicio { background: var(--crema); color: var(--oscuro); }
+.inicio .enlace { color: var(--guinda-claro); }
+.ancho { width: 100%; max-width: 1120px; margin: 0 auto; }
+
+/* ---------- Menú de arriba ---------- */
+.barra { position: sticky; top: 0; z-index: 6; background: var(--guinda); color: var(--crema); }
+.barra__caja { padding: 8px 20px; display: flex; align-items: center; gap: 8px; max-width: 1160px; }
+.barra__logo { flex: 0 0 auto; font-size: 20px; color: var(--crema); min-height: 44px; display: inline-flex; align-items: center; }
+.barra__menu { flex: 1 1 0; min-width: 0; height: 44px; overflow: hidden; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 4px; }
+.barra__menu a { color: var(--rosado); font-size: 14px; font-weight: 500; text-decoration: none; height: 44px; padding: 0 6px; display: inline-flex; align-items: center; }
+.barra__menu a:hover { color: #fff; }
+.barra__pedir { flex: 0 0 auto; min-height: 44px; padding: 0 14px; font-size: 14px; }
+
+/* ---------- Portada ---------- */
+.portada { position: relative; min-height: 600px; display: flex; align-items: flex-end; overflow: hidden; background: #2A0B0B url(../img/portada-movil.webp) center / cover no-repeat; }
+.portada__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.portada__texto { position: relative; width: 100%; background: linear-gradient(180deg, rgba(42,11,11,0) 0%, rgba(42,11,11,0.9) 50%); padding: 150px 20px 36px; }
+.portada__columna { display: flex; flex-direction: column; gap: 16px; }
+.portada__mano { font-family: var(--letra-mano); font-size: clamp(38px, 4.6vw, 60px); line-height: 1; color: var(--amarillo); transform: rotate(-3deg); transform-origin: left bottom; margin-bottom: -6px; }
+.portada__titular { font-size: 58px; line-height: 1.08; letter-spacing: 0.01em; color: var(--crema); }
+.portada__bajada { font-size: 16px; line-height: 1.5; color: var(--rosado); max-width: 460px; }
+.portada__botones { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- Secciones claras ---------- */
+.seccion { padding: 44px 20px; }
+.seccion__columna { display: flex; flex-direction: column; gap: 20px; }
+.encabezado { display: flex; flex-direction: column; gap: 4px; }
+.encabezado--fila { flex-direction: row; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 16px; }
+.encabezado__numero { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: var(--rojo-texto); }
+.encabezado__numero--claro { color: var(--amarillo-suave); }
+.encabezado__numero--amarillo { color: var(--amarillo); }
+.encabezado__titulo { font-size: 40px; line-height: 1.12; color: var(--guinda); }
+.encabezado__titulo--blanco { color: var(--crema); }
+.enlace { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 15px; }
+.inicio .enlace--amarillo { color: var(--amarillo); align-self: flex-start; }
+
+/* Categorías con foto */
+.categorias { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.categoria { position: relative; display: block; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; background: var(--guinda); text-decoration: none; }
+.categoria img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+.categoria:hover img { transform: scale(1.05); }
+.categoria__sombra { position: absolute; inset: 0; background: linear-gradient(to top, rgba(31,8,8,0.88) 0%, rgba(31,8,8,0.1) 55%); }
+.categoria__nombre { position: absolute; left: 14px; right: 14px; bottom: 12px; font-size: 22px; line-height: 1.12; color: var(--crema); }
+
+/* Beneficios con ícono */
+.beneficios { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 12px; padding-top: 12px; }
+.beneficio { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 6px; }
+.beneficio__icono { width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid #D9BFA8; background: #fff; color: var(--guinda-claro); display: flex; align-items: center; justify-content: center; }
+.beneficio__titulo { font-size: 19px; line-height: 1.12; color: var(--guinda); }
+.beneficio__texto { font-size: 13.5px; line-height: 1.45; color: var(--texto-suave); max-width: 220px; }
+
+/* ---------- Oferta flash ---------- */
+.flash { position: relative; overflow: hidden; background: var(--rojo); color: #fff; padding: 44px 20px; }
+.flash__brillo { position: absolute; right: -12%; top: -40%; width: 70%; height: 180%; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.14), rgba(255,255,255,0) 62%); }
+.flash__caja { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px 40px; }
+.flash__texto { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.flash__etiqueta { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: var(--amarillo-suave); }
+.flash__nombre { font-size: clamp(46px, 6vw, 76px); line-height: 1.05; letter-spacing: 0.01em; }
+.flash__desc { font-size: 17px; line-height: 1.5; color: #FFE9E4; }
+.flash__fila { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-top: 6px; }
+.flash__precio { font-size: 54px; line-height: 1.12; color: var(--amarillo); white-space: nowrap; }
+.flash__foto { flex: 0 0 auto; position: relative; width: 250px; height: 250px; }
+.flash__foto img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; box-shadow: 0 26px 50px rgba(0,0,0,0.4); }
+.flash__sello { position: absolute; right: -4px; top: 6px; width: 92px; height: 92px; border-radius: 50%; background: var(--amarillo); color: var(--marron-boton); display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(10deg); box-shadow: 0 8px 18px rgba(0,0,0,0.3); }
+.flash__sello span:first-child { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+.flash__sello span:last-child { font-size: 29px; line-height: 1; }
+
+/* ---------- Las clásicas ---------- */
+.clasicas { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.clasica { background: #fff; border: 1px solid #EADBCB; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+.clasica img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.clasica__cuerpo { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1; }
+.clasica__fila { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.clasica__nombre { font-size: 26px; line-height: 1.12; color: var(--oscuro); }
+.clasica__desde { flex: 0 0 auto; font-size: 20px; line-height: 1.12; color: var(--rojo-texto); white-space: nowrap; }
+.clasica__desc { font-size: 14px; line-height: 1.5; color: var(--texto-suave); flex-grow: 1; }
+.clasica .boton, .promo .boton { align-self: flex-start; }
+
+/* ---------- Promos ---------- */
+.promos { background: var(--rojo); color: #fff; padding: 40px 20px 44px; }
+.promos__lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.promo { background: var(--crema); color: var(--oscuro); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.promo__fila { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.promo__etiqueta { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--rojo-texto); }
+.promo__nombre { font-size: 24px; line-height: 1.15; }
+.promo__precio { flex: 0 0 auto; font-size: 29px; line-height: 1.12; color: var(--rojo-texto); white-space: nowrap; }
+.promo__desc { font-size: 14px; line-height: 1.5; color: var(--texto-suave); flex-grow: 1; }
+
+/* ---------- Historia (foto a todo el ancho con el texto encima) ---------- */
+.historia { position: relative; overflow: hidden; min-height: 640px; padding: 48px 20px; display: flex; align-items: flex-end; color: var(--crema); background: #2A0B0B url(../img/hecha-en-casa.webp) 38% center / cover no-repeat; }
+.historia__sombra { position: absolute; inset: 0; background: linear-gradient(to top, rgba(31,8,8,0.94) 0%, rgba(31,8,8,0.78) 38%, rgba(31,8,8,0.25) 72%, rgba(31,8,8,0.05) 100%); }
+.historia__caja { position: relative; }
+.historia__texto { max-width: 560px; display: flex; flex-direction: column; gap: 12px; }
+.historia__parrafo { font-size: 16px; line-height: 1.6; color: var(--rosado); }
+
+/* ---------- Contacto ---------- */
+.pie { background: var(--guinda); color: var(--crema); padding: 36px 20px 30px; }
+.pie__caja { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
+.pie__datos { display: flex; flex-direction: column; gap: 10px; flex: 1 1 280px; min-width: 0; }
+.pie__logo { font-size: 32px; }
+.pie__texto { font-size: 15px; line-height: 1.6; color: var(--rosado); }
+.pie__botones { display: flex; flex-wrap: wrap; gap: 10px; }
+.pie .boton { font-size: 15px; padding: 0 22px; }
+
+/* Botón fijo de abajo */
+.fijo { position: sticky; bottom: 0; z-index: 7; padding: 10px 16px 14px; background: linear-gradient(180deg, rgba(94,22,22,0) 0%, var(--guinda) 40%); }
+.fijo__boton { display: flex; max-width: 520px; margin: 0 auto; min-height: 54px; box-shadow: 0 8px 22px rgba(31,26,23,0.3); }
+
+/* =================== TABLET (700 px o más) =================== */
+@media (min-width: 700px) {
+  .portada { background-image: url(../img/portada-grande.webp); }
+  .portada__texto { background: linear-gradient(180deg, rgba(42,11,11,0) 0%, rgba(42,11,11,0.92) 45%); padding-top: 120px; }
+  .portada__titular { font-size: clamp(58px, 7vw, 96px); }
+  .categorias { grid-template-columns: repeat(3, 1fr); }
+  .beneficios { grid-template-columns: repeat(4, 1fr); }
+  .clasicas { grid-template-columns: repeat(3, 1fr); }
+  .flash__foto { width: 280px; height: 280px; }
+  .historia { min-height: 420px; background-position: center 60%; }
+}
+
+/* =================== LAPTOP (1100 px o más) =================== */
+@media (min-width: 1100px) {
+  .categorias { grid-template-columns: repeat(6, 1fr); }
+  .flash__foto { width: 340px; height: 340px; }
+  .historia { min-height: 520px; background-position: center 62%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portada__video { display: none; }
+  .categoria img { transition: none; }
+}
