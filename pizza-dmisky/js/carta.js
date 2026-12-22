@@ -64,7 +64,7 @@
     var escena = crear('div', 'producto__escena');
     var gigante = crear('div', 'producto__gigante', x.nombre);
     gigante.setAttribute('aria-hidden', 'true');
-    gigante.style.fontSize = 'min(14.5vh, ' + Math.min(25, 185 / x.nombre.length).toFixed(1) + 'vw)';
+    gigante.style.setProperty('--ancho', Math.min(25, 185 / x.nombre.length).toFixed(1) + 'vw'); // tamaño para que el nombre entre a lo ancho
     escena.appendChild(gigante);
 
     var visual = crear('div', 'producto__visual');

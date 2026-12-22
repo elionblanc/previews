@@ -9,8 +9,8 @@ body.carta { background: var(--oscuro); color: var(--crema); overflow: hidden; }
 .cabecera { position: absolute; left: 0; right: 0; top: 0; z-index: 3; padding: 12px 16px 0; display: flex; flex-direction: column; gap: 10px; }
 .cabecera__fila { display: flex; align-items: center; gap: 8px; }
 .cabecera__logo { flex: 1 1 auto; min-width: 0; font-size: 21px; min-height: 44px; display: inline-flex; align-items: center; }
-.cabecera__inicio { flex: 0 0 auto; min-height: 44px; padding: 0 10px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 500; text-decoration: none; }
-.cabecera__pedido { flex: 0 0 auto; min-height: 44px; padding: 0 14px; font-size: 14px; }
+.cabecera__inicio { flex: 0 0 auto; min-height: 48px; padding: 0 10px; display: inline-flex; align-items: center; font-family: var(--letra-titulo); text-transform: uppercase; letter-spacing: 0.05em; font-size: 16px; text-decoration: none; }
+.cabecera__pedido { flex: 0 0 auto; min-height: 48px; padding: 0 18px; font-size: 16px; }
 
 .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .chips::-webkit-scrollbar { display: none; }
@@ -21,15 +21,15 @@ body.carta { background: var(--oscuro); color: var(--crema); overflow: hidden; }
 .productos { position: absolute; inset: 0; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain; }
 .productos::-webkit-scrollbar { display: none; }
 
-.producto { position: relative; height: 100%; padding-top: 118px; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; display: flex; flex-direction: column; }
+.producto { position: relative; height: 100%; padding-top: 122px; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; display: flex; flex-direction: column; }
 .producto__brillo { position: absolute; left: -20%; top: -12%; width: 140%; height: 64%; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.16), rgba(255,255,255,0) 62%); }
 .producto__sombra { position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0)); }
 
 /* Nombre gigante arriba y foto debajo */
 .producto__escena { position: relative; flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: center; padding: 4px 0 8px; }
-.producto__gigante { flex: 0 0 auto; width: 100%; text-align: center; white-space: nowrap; overflow: hidden; font-family: var(--letra-titulo); text-transform: uppercase; line-height: 1.12; color: rgba(255,251,245,0.9); }
+.producto__gigante { flex: 0 0 auto; width: 100%; text-align: center; white-space: nowrap; overflow: hidden; font-family: var(--letra-titulo); text-transform: uppercase; line-height: 1.12; color: rgba(255,251,245,0.9); font-size: min(14.5vh, var(--ancho, 20vw)); }
 .producto__visual { position: relative; flex: 1 1 0; min-height: 0; width: 100%; margin-top: 10px; display: flex; align-items: center; justify-content: center; }
-.producto__foto, .producto__dibujo { height: 100%; max-height: 300px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 28px; box-shadow: 0 26px 50px rgba(0,0,0,0.4); }
+.producto__foto, .producto__dibujo { height: 100%; max-height: 340px; max-width: 92vw; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 28px; box-shadow: 0 26px 50px rgba(0,0,0,0.4); }
 .producto__foto--redonda, .producto__dibujo { border-radius: 50%; }
 .producto__hueco { height: 100%; max-height: 260px; aspect-ratio: 1 / 1; border-radius: 50%; background: rgba(31,26,23,0.86); border: 2px dashed rgba(255,251,245,0.6); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; padding: 20px; }
 
@@ -102,4 +102,28 @@ body.carta { background: var(--oscuro); color: var(--crema); overflow: hidden; }
   .producto { padding-top: 104px; }
   .ficha__nombre { font-size: 28px; }
   .ficha__desc { display: none; }
+}
+
+/* Tablet y laptop: cabecera más grande */
+@media (min-width: 700px) {
+  .cabecera { padding: 14px 20px 0; }
+  .cabecera__logo { font-size: 28px; }
+  .cabecera__inicio { font-size: 19px; padding: 0 14px; }
+  .cabecera__pedido { min-height: 52px; padding: 0 26px; font-size: 18px; }
+  .producto { padding-top: 130px; }
+}
+
+/* Celular: el nombre de arriba va más chico y la ficha más compacta, para que la foto salga grande */
+@media (max-width: 699px) {
+  .producto { padding-top: 114px; }
+  .producto__escena { padding: 0 0 6px; }
+  .producto__gigante { font-size: min(8vh, var(--ancho, 20vw)); }
+  .producto__visual { margin-top: 4px; }
+  .ficha { gap: 5px; padding-bottom: 10px; }
+  /* el nombre ya se lee grande arriba: aquí se oculta a la vista (los lectores de pantalla lo siguen leyendo) */
+  .ficha__nombre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ficha__desc { font-size: 14px; line-height: 1.4; }
+  .tamanos { margin-top: 2px; }
+  .tamano { min-height: 46px; }
+  .compra__caja { padding-top: 10px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
 }
